@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>搜索结果 - 史雷项目Wiki</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:"微软雅黑",sans-serif;background:#f5f7fa;padding:30px;}
+        .container{max-width:1200px;margin:0 auto;}
+        .nav{margin-bottom:30px;}
+        .nav a{display:inline-block;padding:10px 20px;background:#3498db;color:#fff;text-decoration:none;border-radius:4px;margin-right:10px;}
+        .nav a:hover{background:#2980b9;}
+        h2{margin:20px 0 10px;color:#2c3e50;}
+        .item{background:#fff;padding:15px;border-radius:6px;margin-bottom:10px;box-shadow:0 2px 6px #eee;}
+        .item a{color:#3498db;text-decoration:none;font-size:16px;}
+        .empty{color:#999;padding:20px;}
+        form{display:inline-block;margin-left:20px;}
+        input{padding:8px;width:250px;border:1px solid #ccc;border-radius:4px;}
+        button{padding:8px 15px;background:#3498db;color:#fff;border:none;border-radius:4px;cursor:pointer;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a href="/">首页</a>
+        <a href="/project/list/">全部项目</a>
+        <a href="/admin/">后台管理</a>
+        <form action="/search/" method="get">
+            <input type="text" name="q" value="{{ q }}" placeholder="搜索项目/文档...">
+            <button type="submit">搜索</button>
+        </form>
+    </div>
+
+    {% if q %}
+        <h2>🔍 关键词：{{ q }}</h2>
+
+        <h2>项目搜索结果</h2>
+        {% for p in project_result %}
+        <div class="item">
+            <a href="{% url 'project_detail' p.id %}">{{ p.name }}</a>
+            <p style="color:#666;font-size:14px;margin-top:5px;">状态：{{ p.status }} | {{ p.create_time|date:"Y-m-d" }}</p>
+        </div>
+        {% empty %}
+        <div class="empty">未匹配到相关项目</div>
+        {% endfor %}
+
+        <h2>文档搜索结果</h2>
+        {% for d in doc_result %}
+        <div class="item">
+            <a href="{{ d.doc_file.url }}" target="_blank">{{ d.title }}</a>
+            <p style="color:#666;font-size:14px;margin-top:5px;">所属项目：{{ d.project.name }} | 上传时间：{{ d.create_time|date:"Y-m-d" }}</p>
+        </div>
+        {% empty %}
+        <div class="empty">未匹配到相关文档</div>
+        {% endfor %}
+    {% else %}
+        <div class="empty">请输入关键词进行搜索</div>
+    {% endif %}
+</div>
+</body>
+</html>

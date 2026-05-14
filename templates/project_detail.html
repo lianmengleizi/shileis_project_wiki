@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ project.name }} - 项目详情</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{font-family:"微软雅黑",sans-serif;background:#f5f7fa;padding:30px;}
+        .container{max-width:1200px;margin:0 auto;}
+        .nav{margin-bottom:30px;}
+        .nav a{display:inline-block;padding:10px 20px;background:#3498db;color:#fff;text-decoration:none;border-radius:4px;margin-right:10px;}
+        .nav a:hover{background:#2980b9;}
+        .info-card{background:#fff;padding:25px;border-radius:8px;box-shadow:0 2px 8px #eee;margin-bottom:30px;}
+        .info-card h2{margin-bottom:15px;color:#2c3e50;border-left:4px solid #3498db;padding-left:10px;}
+        .info-item{line-height:2.2;color:#555;}
+        table{width:100%;background:#fff;border-collapse:collapse;box-shadow:0 2px 8px #eee;margin-bottom:30px;}
+        th,td{padding:12px 15px;text-align:left;border-bottom:1px solid #eee;}
+        th{background:#3498db;color:#fff;}
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="nav">
+        <a href="/">首页</a>
+        <a href="/project/list/">全部项目</a>
+        <a href="/admin/">后台管理</a>
+    </div>
+
+    <!-- 项目基本信息 -->
+    <div class="info-card">
+        <h2>项目基本信息</h2>
+        <div class="info-item">项目名称：{{ project.name }}</div>
+        <div class="info-item">项目状态：{{ project.status }}</div>
+        <div class="info-item">开始时间：{{ project.start_time }}</div>
+        <div class="info-item">预计结束：{{ project.end_time|default:"无" }}</div>
+        <div class="info-item">项目描述：{{ project.desc|default:"无描述" }}</div>
+    </div>
+
+    <!-- 项目进度节点 -->
+    <div class="info-card">
+        <h2>项目进度节点</h2>
+        <table>
+            <tr>
+                <th>节点名称</th>
+                <th>状态</th>
+                <th>计划时间</th>
+                <th>实际完成</th>
+                <th>说明</th>
+            </tr>
+            {% for p in progress_list %}
+            <tr>
+                <td>{{ p.name }}</td>
+                <td>{{ p.status }}</td>
+                <td>{{ p.plan_time }}</td>
+                <td>{{ p.real_time|default:"-" }}</td>
+                <td>{{ p.desc|default:"-" }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="5" align="center">暂无进度节点，请去后台添加</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- 项目归档文档 -->
+    <div class="info-card">
+        <h2>文档归档列表</h2>
+        <table>
+            <tr>
+                <th>文档名称</th>
+                <th>分类</th>
+                <th>上传时间</th>
+                <th>操作</th>
+            </tr>
+            {% for doc in doc_list %}
+            <tr>
+                <td>{{ doc.title }}</td>
+                <td>{{ doc.category|default:"无分类" }}</td>
+                <td>{{ doc.create_time|date:"Y-m-d" }}</td>
+                <td>
+                    <a href="{{ doc.doc_file.url }}" target="_blank" style="color:#3498db;text-decoration:none;">在线查看/下载</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" align="center">暂无归档文档，请去后台上传</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+</body>
+</html>
